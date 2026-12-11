@@ -3,28 +3,55 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Allan Oiga</title>
+    <title>Allan Oiga — IT Student &amp; Developer</title>
+    <meta
+      name="description"
+      content="Portfolio of Allan Oiga, an Information Technology student focused on web development, software engineering, networking, and cybersecurity."
+    />
+    <meta name="theme-color" content="#080e1a" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
     <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["Inter", "system-ui", "sans-serif"],
+              mono: ["JetBrains Mono", "monospace"],
+            },
+          },
+        },
+      };
+    </script>
     <style>
       html {
         scroll-behavior: smooth;
       }
 
-      section {
-        min-height: 100vh;
-        scroll-snap-align: start;
+      body {
+        background: #080e1a;
+        color: #e2e8f0;
       }
 
-      body {
-        scroll-snap-type: y mandatory;
-        overflow-y: scroll;
-        background: #1a1a1a;
+      section {
+        scroll-margin-top: 4.5rem;
+      }
+
+      :focus-visible {
+        outline: 2px solid #60a5fa;
+        outline-offset: 3px;
+        border-radius: 6px;
       }
 
       @keyframes fadeInUp {
         0% {
           opacity: 0;
-          transform: translateY(20px);
+          transform: translateY(18px);
         }
         100% {
           opacity: 1;
@@ -33,11 +60,12 @@
       }
 
       .fade-in-up {
-        animation: fadeInUp 0.8s ease-out forwards;
+        animation: fadeInUp 0.7s ease-out forwards;
       }
 
       .achievement-card {
-        transition: all 0.7s ease-out;
+        transition: opacity 0.6s ease-out, transform 0.6s ease-out,
+          border-color 0.3s ease, box-shadow 0.3s ease;
       }
 
       .achievement-card.show {
@@ -45,74 +73,64 @@
         transform: translateY(0);
       }
 
-      .bg-hero {
-        background: #1a1a1a;
-        position: relative;
-        overflow: hidden;
+      .text-gradient {
+        background: linear-gradient(135deg, #60a5fa 0%, #93c5fd 45%, #2563eb 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
       }
 
-      .bg-hero::before {
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.6rem;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.75rem;
+        font-weight: 600;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: #60a5fa;
+      }
+
+      .eyebrow::before {
         content: "";
-        position: absolute;
-        top: 0;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        background-image:
-          radial-gradient(
-            circle at 20% 50%,
-            rgba(59, 130, 246, 0.05) 0%,
-            transparent 50%
+        width: 1.75rem;
+        height: 2px;
+        background: linear-gradient(90deg, #3b82f6, transparent);
+      }
+
+      .bg-hero {
+        background: radial-gradient(
+            circle at 15% 25%,
+            rgba(37, 99, 235, 0.14) 0%,
+            transparent 45%
           ),
           radial-gradient(
-            circle at 80% 80%,
-            rgba(139, 92, 246, 0.05) 0%,
-            transparent 50%
-          );
-        animation: pulse 8s ease-in-out infinite;
-      }
-
-      @keyframes pulse {
-        0%,
-        100% {
-          opacity: 1;
-        }
-        50% {
-          opacity: 0.5;
-        }
-      }
-
-      @keyframes gradient {
-        0% {
-          background-position: 0% 50%;
-        }
-        50% {
-          background-position: 100% 50%;
-        }
-        100% {
-          background-position: 0% 50%;
-        }
-      }
-
-      .bg-animated {
-        background: linear-gradient(-45deg, #1a1a1a, #2d2d2d, #3a3a3a, #2d2d2d);
-        background-size: 400% 400%;
-        animation: gradient 15s ease infinite;
+            circle at 85% 75%,
+            rgba(56, 189, 248, 0.08) 0%,
+            transparent 45%
+          ),
+          #0b0f17;
       }
 
       .bg-grid {
         background-image:
           linear-gradient(rgba(59, 130, 246, 0.05) 1px, transparent 1px),
           linear-gradient(90deg, rgba(59, 130, 246, 0.05) 1px, transparent 1px);
-        background-size: 50px 50px;
+        background-size: 48px 48px;
+      }
+
+      .bg-animated {
+        background: radial-gradient(circle at 15% 20%, rgba(37, 99, 235, 0.10), transparent 38%),
+          #0b1424;
       }
 
       .bg-dots {
         background-image: radial-gradient(
-          rgba(59, 130, 246, 0.15) 1px,
+          rgba(59, 130, 246, 0.14) 1px,
           transparent 1px
         );
-        background-size: 20px 20px;
+        background-size: 22px 22px;
       }
 
       .spotlight {
@@ -123,77 +141,195 @@
       .spotlight::before {
         content: "";
         position: absolute;
-        width: 600px;
-        height: 600px;
+        width: 620px;
+        height: 620px;
         background: radial-gradient(
           circle,
-          rgba(59, 130, 246, 0.15) 0%,
+          rgba(59, 130, 246, 0.1) 0%,
           transparent 70%
         );
-        top: -300px;
-        right: -300px;
+        top: -280px;
+        right: -240px;
         pointer-events: none;
       }
 
       .glass-card {
-        background: rgba(45, 45, 45, 0.6);
-        backdrop-filter: blur(10px);
-        border: 1px solid rgba(59, 130, 246, 0.2);
+        background: rgba(15, 29, 49, 0.78);
+        backdrop-filter: blur(12px);
+        border: 1px solid rgba(148, 163, 184, 0.14);
       }
 
       .glow {
-        box-shadow: 0 0 20px rgba(59, 130, 246, 0.3);
+        box-shadow: 0 8px 24px -4px rgba(37, 99, 235, 0.45);
+      }
+
+      .hover-glow {
+        transition: transform 0.25s ease, border-color 0.25s ease,
+          box-shadow 0.25s ease;
       }
 
       .hover-glow:hover {
-        box-shadow: 0 0 30px rgba(59, 130, 246, 0.4);
-        transition: all 0.3s ease;
+        border-color: rgba(59, 130, 246, 0.45);
+        box-shadow: 0 12px 32px -8px rgba(37, 99, 235, 0.3);
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
       }
     </style>
+
+    <style>
+      .project-carousel{max-width:1000px;margin:0 auto;position:relative;}
+      .project-stage{height:590px;position:relative;overflow:hidden;perspective:1200px;outline:none;touch-action:pan-y;}
+      .project-slide{position:absolute;left:50%;top:18px;width:min(590px,76%);min-height:530px;transform:translateX(-50%) scale(.82);opacity:0;filter:blur(2px);pointer-events:none;transition:transform .65s cubic-bezier(.2,.75,.25,1),opacity .55s ease,filter .55s ease;display:flex;flex-direction:column;overflow:hidden;border:1px solid rgba(96,165,250,.18);border-radius:24px;background:linear-gradient(145deg,rgba(15,29,52,.98),rgba(7,14,27,.98));box-shadow:0 24px 70px rgba(0,0,0,.35);}
+      .project-slide.is-active{transform:translateX(-50%) scale(1);opacity:1;filter:none;pointer-events:auto;z-index:3;}
+      .project-slide.is-prev{transform:translateX(calc(-50% - 76%)) scale(.84);opacity:.48;filter:blur(1px);z-index:2;}
+      .project-slide.is-next{transform:translateX(calc(-50% + 76%)) scale(.84);opacity:.48;filter:blur(1px);z-index:2;}
+      .project-art{min-height:225px;padding:26px;display:flex;flex-direction:column;justify-content:space-between;background:radial-gradient(circle at 80% 15%,rgba(59,130,246,.28),transparent 42%),linear-gradient(135deg,rgba(37,99,235,.2),rgba(8,18,35,.2));border-bottom:1px solid rgba(148,163,184,.14);}
+      .project-type{align-self:flex-start;padding:7px 12px;border:1px solid rgba(96,165,250,.35);border-radius:999px;background:rgba(37,99,235,.15);color:#bfdbfe;font:12px ui-monospace,monospace;}
+      .project-icon{align-self:flex-end;width:64px;height:64px;display:grid;place-items:center;border-radius:18px;background:rgba(37,99,235,.16);border:1px solid rgba(96,165,250,.3);color:#93c5fd;}
+      .project-icon svg{width:34px;height:34px;}
+      .project-stack{font:12px ui-monospace,monospace;color:#93c5fd;margin-bottom:8px;}
+      .project-art h3{font-size:clamp(25px,4vw,34px);font-weight:750;color:#f8fafc;letter-spacing:-.03em;}
+      .project-content{padding:27px;display:flex;flex:1;flex-direction:column;}
+      .project-content>p{color:#cbd5e1;font-size:14px;line-height:1.8;}
+      .project-tags{display:flex;flex-wrap:wrap;gap:8px;margin:23px 0;}
+      .project-tag{font-size:11px;color:#bfdbfe;background:rgba(37,99,235,.14);border:1px solid rgba(96,165,250,.24);padding:7px 11px;border-radius:999px;}
+      .project-link{margin-top:auto;display:inline-flex;align-items:center;gap:8px;color:#60a5fa;font-weight:650;font-size:14px;}
+      .project-link:hover{color:#bfdbfe;}
+      .project-link-muted{color:#94a3b8;}
+      .project-arrow{position:absolute;top:295px;z-index:6;width:46px;height:46px;display:grid;place-items:center;border-radius:50%;border:1px solid rgba(96,165,250,.4);background:rgba(15,29,52,.92);backdrop-filter:blur(8px);color:#dbeafe;font-size:23px;box-shadow:0 8px 24px rgba(0,0,0,.3);transition:background .2s ease,transform .2s ease,border-color .2s ease;}
+      .project-arrow:hover{background:#1d4ed8;border-color:#60a5fa;transform:scale(1.08);}
+      #projectPrev{left:-22px;}
+      #projectNext{right:-22px;}
+      .project-controls{display:flex;align-items:center;justify-content:center;margin-top:12px;min-height:30px;}
+      .project-dots{display:flex;align-items:center;justify-content:center;gap:9px;}
+      .project-dot{width:8px;height:8px;border-radius:20px;background:#475569;border:0;transition:all .3s;padding:0;}
+      .project-dot[aria-current="true"]{width:25px;background:#60a5fa;}
+      .project-hint{text-align:center;color:#64748b;font-size:11px;margin-top:17px;letter-spacing:.04em;}
+      @media(max-width:640px){.project-stage{height:630px}.project-slide{width:86%;min-height:590px;top:8px}.project-slide.is-prev{transform:translateX(calc(-50% - 88%)) scale(.8)}.project-slide.is-next{transform:translateX(calc(-50% + 88%)) scale(.8)}.project-art{min-height:205px;padding:22px}.project-content{padding:22px}.project-content>p{font-size:13px}.project-arrow{top:295px;width:38px;height:38px;font-size:20px;background:rgba(15,29,52,.96)}#projectPrev{left:2px}#projectNext{right:2px}.project-controls{margin-top:8px}}
+      @media(prefers-reduced-motion:reduce){.project-slide,.project-arrow,.project-dot{transition:none!important}}
+    </style>
+
+    <style id="responsive-layout-overrides">
+      /* Fluid media and safer sizing on every screen */
+      *, *::before, *::after { box-sizing: border-box; }
+      html, body { max-width: 100%; overflow-x: hidden; }
+      img, svg, video, canvas { max-width: 100%; }
+      section { min-width: 0; }
+      .project-carousel { width: 100%; }
+
+      @media (max-width: 767px) {
+        section { scroll-margin-top: 4rem; }
+        section.py-24 { padding-top: 4.25rem; padding-bottom: 4.25rem; }
+        .max-w-6xl, .max-w-5xl, .max-w-4xl, .max-w-3xl,
+        .max-w-2xl, .max-w-xl { max-width: 100%; }
+        .eyebrow { font-size: .68rem; letter-spacing: .12em; }
+        h1 { font-size: clamp(2.25rem, 10vw, 3.5rem) !important; line-height: 1.08 !important; }
+        h2 { font-size: clamp(1.75rem, 7vw, 2.35rem) !important; line-height: 1.15 !important; }
+        p { overflow-wrap: anywhere; }
+        .project-stage { height: 620px; }
+        .project-slide { width: calc(100% - 64px); min-height: 580px; top: 8px; border-radius: 20px; }
+        .project-slide.is-prev { transform: translateX(calc(-50% - 92%)) scale(.78); }
+        .project-slide.is-next { transform: translateX(calc(-50% + 92%)) scale(.78); }
+        .project-art { min-height: 190px; padding: 19px; }
+        .project-content { padding: 19px; }
+        .project-content > p { font-size: 13px; line-height: 1.65; }
+        .project-tags { gap: 6px; margin: 16px 0; }
+        .project-tag { font-size: 10px; padding: 6px 9px; }
+        .project-arrow { top: 48%; width: 36px; height: 36px; font-size: 19px; }
+        #projectPrev { left: 0; }
+        #projectNext { right: 0; }
+        .project-controls { margin-top: 8px; }
+        .project-hint { padding: 0 12px; font-size: 10px; }
+        footer { padding-left: 1rem; padding-right: 1rem; }
+      }
+
+      @media (max-width: 480px) {
+        nav .max-w-6xl { padding-left: .85rem; padding-right: .85rem; }
+        .project-stage { height: 650px; }
+        .project-slide { width: calc(100% - 58px); min-height: 610px; }
+        .project-art { min-height: 175px; padding: 16px; }
+        .project-icon { width: 52px; height: 52px; border-radius: 15px; }
+        .project-icon svg { width: 28px; height: 28px; }
+        .project-content { padding: 16px; }
+        .project-content > p { font-size: 12px; line-height: 1.6; }
+        .project-arrow { width: 32px; height: 32px; }
+        .project-dot { width: 7px; height: 7px; }
+        .project-dot[aria-current="true"] { width: 20px; }
+        .project-hint { margin-top: 12px; }
+      }
+
+      @media (max-width: 360px) {
+        .project-stage { height: 680px; }
+        .project-slide { width: calc(100% - 52px); min-height: 640px; }
+        .project-art h3 { font-size: 24px; }
+        .project-content { padding: 14px; }
+        .project-tag { font-size: 9px; }
+      }
+    </style>
+
   </head>
-  <body class="bg-slate-900">
+  <body class="font-sans antialiased selection:bg-blue-500/30 selection:text-white">
     <nav
-      class="bg-neutral-900/95 backdrop-blur-sm shadow-lg sticky top-0 z-50 border-b border-neutral-800"
+      class="bg-[#080e1a]/90 backdrop-blur-xl sticky top-0 z-50 border-b border-blue-400/10"
+      aria-label="Primary navigation"
     >
-      <div class="max-w-6xl mx-auto px-4">
-        <div class="flex justify-end items-center">
-          <div class="hidden md:flex items-center space-x-8">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <div class="relative flex justify-center items-center h-16">
+          <div class="hidden md:flex items-center gap-8">
             <a
               href="#home"
-              class="nav-link py-4 px-2 text-gray-400 font-semibold hover:text-blue-400 transition duration-300"
+              class="nav-link py-5 px-1 text-sm text-slate-400 font-medium border-b-2 border-transparent hover:text-blue-300 hover:border-blue-400/60 transition duration-200"
               data-section="home"
               >Home</a
             >
             <a
               href="#about"
-              class="nav-link py-4 px-2 text-gray-400 font-semibold hover:text-blue-400 transition duration-300"
+              class="nav-link py-5 px-1 text-sm text-slate-400 font-medium border-b-2 border-transparent hover:text-blue-300 hover:border-blue-400/60 transition duration-200"
               data-section="about"
               >About</a
             >
             <a
               href="#projects"
-              class="nav-link py-4 px-2 text-gray-400 font-semibold hover:text-blue-400 transition duration-300"
+              class="nav-link py-5 px-1 text-sm text-slate-400 font-medium border-b-2 border-transparent hover:text-blue-300 hover:border-blue-400/60 transition duration-200"
               data-section="projects"
               >Projects</a
             >
             <a
               href="#skills"
-              class="nav-link py-4 px-2 text-gray-400 font-semibold hover:text-blue-400 transition duration-300"
+              class="nav-link py-5 px-1 text-sm text-slate-400 font-medium border-b-2 border-transparent hover:text-blue-300 hover:border-blue-400/60 transition duration-200"
               data-section="skills"
               >Skills</a
             >
             <a
               href="#contact"
-              class="nav-link py-4 px-2 text-gray-400 font-semibold hover:text-blue-400 transition duration-300"
+              class="nav-link py-5 px-1 text-sm text-slate-400 font-medium border-b-2 border-transparent hover:text-blue-300 hover:border-blue-400/60 transition duration-200"
               data-section="contact"
               >Contact</a
             >
           </div>
 
-          <div class="md:hidden flex items-center">
-            <button class="outline-none mobile-menu-button" id="menuBtn">
+          <div class="md:hidden flex items-center absolute right-0">
+            <button
+              type="button"
+              class="p-2 rounded-lg text-gray-300 hover:text-white hover:bg-white/10 transition"
+              id="menuBtn"
+              aria-label="Toggle navigation menu"
+              aria-expanded="false"
+              aria-controls="mobileMenu"
+            >
               <svg
-                class="w-6 h-6 text-gray-400"
+                class="w-6 h-6"
                 fill="none"
                 stroke-linecap="round"
                 stroke-linejoin="round"
@@ -208,40 +344,43 @@
         </div>
       </div>
 
-      <div class="hidden mobile-menu bg-neutral-900" id="mobileMenu">
-        <ul class="">
+      <div
+        class="hidden md:hidden bg-[#0f1623] border-t border-white/10 px-4 py-3"
+        id="mobileMenu"
+      >
+        <ul class="space-y-1">
           <li>
             <a
               href="#home"
-              class="mobile-nav-link block text-sm px-2 py-4 text-gray-400 hover:bg-blue-600 hover:text-white transition duration-300"
+              class="mobile-nav-link block rounded-lg text-sm font-medium px-3 py-2.5 text-gray-300 hover:bg-blue-600/20 hover:text-white transition"
               >Home</a
             >
           </li>
           <li>
             <a
               href="#about"
-              class="mobile-nav-link block text-sm px-2 py-4 text-gray-400 hover:bg-blue-600 hover:text-white transition duration-300"
+              class="mobile-nav-link block rounded-lg text-sm font-medium px-3 py-2.5 text-gray-300 hover:bg-blue-600/20 hover:text-white transition"
               >About</a
             >
           </li>
           <li>
             <a
               href="#projects"
-              class="mobile-nav-link block text-sm px-2 py-4 text-gray-400 hover:bg-blue-600 hover:text-white transition duration-300"
+              class="mobile-nav-link block rounded-lg text-sm font-medium px-3 py-2.5 text-gray-300 hover:bg-blue-600/20 hover:text-white transition"
               >Projects</a
             >
           </li>
           <li>
             <a
               href="#skills"
-              class="mobile-nav-link block text-sm px-2 py-4 text-gray-400 hover:bg-blue-600 hover:text-white transition duration-300"
+              class="mobile-nav-link block rounded-lg text-sm font-medium px-3 py-2.5 text-gray-300 hover:bg-blue-600/20 hover:text-white transition"
               >Skills</a
             >
           </li>
           <li>
             <a
               href="#contact"
-              class="mobile-nav-link block text-sm px-2 py-4 text-gray-400 hover:bg-blue-600 hover:text-white transition duration-300"
+              class="mobile-nav-link block rounded-lg text-sm font-medium px-3 py-2.5 text-gray-300 hover:bg-blue-600/20 hover:text-white transition"
               >Contact</a
             >
           </li>
@@ -249,36 +388,105 @@
       </div>
     </nav>
 
-    <section id="home" class="bg-hero bg-grid flex items-center fade-in-up">
-      <div class="container mx-auto px-4">
-        <div class="max-w-2xl">
-          <h1
-            class="text-2xl font-sans text-blue-400 mb-2 transition duration-500"
-          >
-            Hello there, I'm
-          </h1>
-          <h2
-            class="text-6xl font-bold text-white mb-4 transition duration-500 hover:scale-105"
-          >
-            Allan Oiga
-          </h2>
-          <h3 class="text-2xl font-sans text-gray-300 mb-6">
-            Information Technology Student
-          </h3>
+    <section
+      id="home"
+      class="bg-hero bg-grid min-h-[calc(100vh-4rem)] flex items-center py-20 fade-in-up"
+    >
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 w-full">
+        <div class="grid lg:grid-cols-12 gap-12 items-center">
+          <div class="lg:col-span-7">
+            <div
+              class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/25 text-blue-300 text-xs font-medium mb-6"
+            >
+              <span class="w-2 h-2 rounded-full bg-blue-400 animate-pulse"></span>
+              IT Student &bull; Manila, Philippines
+            </div>
 
-          <div class="flex gap-4">
-            <a
-              href="#projects"
-              class="bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-500 transition transform hover:scale-105 glow"
+            <p class="text-base sm:text-lg font-mono text-blue-400 mb-2">
+              Hello there, I&apos;m
+            </p>
+            <h1
+              class="text-5xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white mb-4"
             >
-              View My Work
-            </a>
-            <a
-              href="#contact"
-              class="border-2 border-blue-500 text-blue-400 px-6 py-3 rounded-lg font-semibold hover:bg-blue-600 hover:text-white transition transform hover:scale-105"
-            >
-              Contact Me
-            </a>
+              Allan <span class="text-gradient">Oiga</span>
+            </h1>
+            <p class="text-xl sm:text-2xl font-medium text-gray-300 mb-4">
+              Information Technology Student
+            </p>
+            <p class="text-gray-400 text-base sm:text-lg max-w-xl mb-8 leading-relaxed">
+              Focused on web development, software engineering, networking, and
+              cybersecurity — building practical applications that solve
+              real-world problems.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-4">
+              <a
+                href="#projects"
+                class="bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-500 transition transform hover:-translate-y-0.5 glow inline-flex items-center gap-2"
+              >
+                View My Work
+                <svg
+                  class="w-4 h-4"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M17 8l4 4m0 0l-4 4m4-4H3"
+                  />
+                </svg>
+              </a>
+              <a
+                href="#contact"
+                class="border border-blue-500/50 bg-blue-500/5 text-blue-300 px-6 py-3 rounded-lg font-semibold hover:bg-blue-600 hover:text-white hover:border-blue-600 transition transform hover:-translate-y-0.5"
+              >
+                Contact Me
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 hidden sm:block">
+            <div class="glass-card rounded-2xl p-6 shadow-2xl border border-white/10">
+              <div class="flex items-center justify-between pb-4 mb-5 border-b border-white/10">
+                <div class="flex items-center gap-2">
+                  <span class="w-3 h-3 rounded-full bg-rose-500/80"></span>
+                  <span class="w-3 h-3 rounded-full bg-amber-400/80"></span>
+                  <span class="w-3 h-3 rounded-full bg-emerald-400/80"></span>
+                </div>
+                <span class="font-mono text-xs text-gray-400">profile.ts</span>
+              </div>
+
+              <div class="font-mono text-sm space-y-2.5 text-gray-300">
+                <p>
+                  <span class="text-purple-400">const</span>
+                  <span class="text-blue-300">developer</span> = &#123;
+                </p>
+                <p class="pl-4">
+                  name: <span class="text-emerald-300">&quot;Allan Oiga&quot;</span>,
+                </p>
+                <p class="pl-4">
+                  focus: [
+                  <span class="text-emerald-300">&quot;Web &amp; Mobile&quot;</span>,
+                  <span class="text-emerald-300">&quot;Networking&quot;</span>
+                  ],
+                </p>
+                <p class="pl-4">
+                  stack: [
+                  <span class="text-emerald-300">&quot;TypeScript&quot;</span>,
+                  <span class="text-emerald-300">&quot;React&quot;</span>,
+                  <span class="text-emerald-300">&quot;Java&quot;</span>,
+                  <span class="text-emerald-300">&quot;SQL&quot;</span>
+                  ],
+                </p>
+                <p class="pl-4">
+                  highlight: <span class="text-amber-300">&quot;2026 Networking Champion&quot;</span>
+                </p>
+                <p>&#125;;</p>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -286,78 +494,140 @@
 
     <section
       id="about"
-      class="bg-neutral-800 bg-dots flex items-center spotlight"
+      class="bg-[#0d1728] bg-dots py-24 spotlight border-t border-white/5"
     >
-      <div class="container mx-auto px-4 py-16">
-        <div class="flex flex-col md:flex-row items-start gap-12">
-          <div class="flex-1">
-            <h2 class="text-4xl font-bold text-white mb-6">About Me</h2>
-            <p class="text-gray-300 text-lg mb-4">
-              Hi! I'm Allan Oiga, a second year Information Technology student
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
+        <div class="mb-12">
+          <span class="eyebrow">01 / Background</span>
+          <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2">
+            About Me
+          </h2>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-10 items-start">
+          <div class="lg:col-span-6 space-y-5">
+            <p class="text-gray-300 text-base sm:text-lg leading-relaxed">
+              Hi! I&apos;m Allan Oiga, a second year Information Technology student
               with a high interest in web development, software engineering,
               network engineering, cybersecurity, and emerging technologies.
             </p>
-            <p class="text-gray-300 text-lg mb-4">
+            <p class="text-gray-300 text-base sm:text-lg leading-relaxed">
               I enjoy creating innovative solutions and learning new
               technologies. My goal is to build impactful applications that
               solve real-world problems and enhance user experiences.
             </p>
-            <p class="text-gray-300 text-lg mb-4">
-              When I'm not coding, you can find me exploring new tech trends,
+            <p class="text-gray-400 text-base sm:text-lg leading-relaxed">
+              When I&apos;m not coding, you can find me exploring new tech trends,
               contributing to open-source projects, or working on personal
               development projects.
             </p>
 
-            <div class="grid grid-cols-2 gap-4 mt-8">
-              <div class="glass-card p-4 rounded-lg hover-glow">
-                <h3 class="text-3xl font-bold text-blue-400">5+</h3>
-                <p class="text-gray-300">Projects Completed</p>
+            <div class="grid grid-cols-2 gap-4 pt-4">
+              <div class="glass-card p-5 rounded-xl hover-glow">
+                <p class="text-3xl sm:text-4xl font-extrabold text-blue-400">
+                  10+
+                </p>
+                <p class="text-sm text-gray-400 mt-1 font-medium">
+                  Projects Completed
+                </p>
               </div>
-              <div class="glass-card p-4 rounded-lg hover-glow">
-                <h3 class="text-3xl font-bold text-blue-400">2</h3>
-                <p class="text-gray-300">Years Learning</p>
+              <div class="glass-card p-5 rounded-xl hover-glow">
+                <p class="text-3xl sm:text-4xl font-extrabold text-blue-400">
+                  2+
+                </p>
+                <p class="text-sm text-gray-400 mt-1 font-medium">
+                  Years Learning
+                </p>
               </div>
             </div>
           </div>
 
-          <div class="flex-1 space-y-8">
+          <div class="lg:col-span-6 space-y-6">
             <div
-              class="achievement-card opacity-0 transform translate-y-8 glass-card p-6 rounded-xl shadow-md hover-glow"
+              class="achievement-card opacity-0 transform translate-y-8 glass-card p-6 rounded-2xl shadow-lg hover-glow"
             >
-              <h3 class="text-2xl font-bold text-white mb-4">
-                Extracurricular Activities
-              </h3>
-              <ul class="list-disc list-inside text-gray-300 space-y-2">
-                <li>
-                  <span class="font-semibold text-blue-400">2024:</span> 23rd
-                  Philippine World Robot Olympiad (National Level)
+              <div class="flex items-center gap-3 mb-5">
+                <h3 class="text-xl font-bold text-white">
+                  Extracurricular Activities
+                </h3>
+              </div>
+
+              <ul class="space-y-3 text-sm sm:text-base text-gray-300">
+                <li class="flex items-start gap-3">
+                  <span
+                    class="shrink-0 font-mono text-xs font-semibold px-2.5 py-1 rounded-md bg-blue-500/15 text-blue-300 border border-blue-500/25 mt-0.5"
+                    >2026</span
+                  >
+                  <span>Champion Networking (School Level)</span>
                 </li>
-                <li>
-                  <span class="font-semibold text-blue-400">2025:</span>
-                  STEMAZING: On-the-spot Research (Cluster Level)
+                <li class="flex items-start gap-3">
+                  <span
+                    class="shrink-0 font-mono text-xs font-semibold px-2.5 py-1 rounded-md bg-blue-500/15 text-blue-300 border border-blue-500/25 mt-0.5"
+                    >2026</span
+                  >
+                  <span
+                    >2nd Place Computer Studies Department (CSD) Fair Quiz Bee
+                    (School Level)</span
+                  >
                 </li>
-                <li>
-                  <span class="font-semibold text-blue-400">2025</span>
-                  Computer Studies Department (CSD) Fair Quiz Bee (School Level)
+                <li class="flex items-start gap-3">
+                  <span
+                    class="shrink-0 font-mono text-xs font-semibold px-2.5 py-1 rounded-md bg-white/5 text-gray-300 border border-white/10 mt-0.5"
+                    >2025</span
+                  >
+                  <span>STEMAZING: On-the-spot Research (Cluster Level)</span>
                 </li>
-                <li>
-                  <span class="font-semibold text-blue-400">2025</span>
-                  Capture the Flag (School Level)
+                <li class="flex items-start gap-3">
+                  <span
+                    class="shrink-0 font-mono text-xs font-semibold px-2.5 py-1 rounded-md bg-white/5 text-gray-300 border border-white/10 mt-0.5"
+                    >2025</span
+                  >
+                  <span>Capture the Flag (School Level)</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span
+                    class="shrink-0 font-mono text-xs font-semibold px-2.5 py-1 rounded-md bg-white/5 text-gray-300 border border-white/10 mt-0.5"
+                    >2024</span
+                  >
+                  <span>23rd Philippine World Robot Olympiad (National Level)</span>
                 </li>
               </ul>
             </div>
 
             <div
-              class="achievement-card opacity-0 transform translate-y-8 glass-card p-6 rounded-xl shadow-md hover-glow"
+              class="achievement-card opacity-0 transform translate-y-8 glass-card p-6 rounded-2xl shadow-lg hover-glow"
             >
-              <h3 class="text-2xl font-bold text-white mb-4">
-                Cisco Networking Academy Certificates
-              </h3>
-              <ul class="list-disc list-inside text-gray-300 space-y-2">
-                <li>Introduction to Cybersecurity</li>
-                <li>Networking Basics</li>
-                <li>Endpoint Security</li>
-                <li>Networking Devices and Initial Configuration</li>
+              <div class="flex items-center gap-3 mb-5">
+                <h3 class="text-xl font-bold text-white">
+                  Cisco Networking Academy Certificates
+                </h3>
+              </div>
+
+              <ul class="grid sm:grid-cols-2 gap-2.5 text-sm text-gray-300">
+                <li
+                  class="flex items-center gap-2 bg-white/[0.03] border border-white/10 rounded-lg px-3 py-2"
+                >
+                  <span class="w-1.5 h-1.5 rounded-full bg-blue-400 shrink-0"></span>
+                  <span>Introduction to Cybersecurity</span>
+                </li>
+                <li
+                  class="flex items-center gap-2 bg-white/[0.03] border border-white/10 rounded-lg px-3 py-2"
+                >
+                  <span class="w-1.5 h-1.5 rounded-full bg-blue-400 shrink-0"></span>
+                  <span>Networking Basics</span>
+                </li>
+                <li
+                  class="flex items-center gap-2 bg-white/[0.03] border border-white/10 rounded-lg px-3 py-2"
+                >
+                  <span class="w-1.5 h-1.5 rounded-full bg-blue-400 shrink-0"></span>
+                  <span>Endpoint Security</span>
+                </li>
+                <li
+                  class="flex items-center gap-2 bg-white/[0.03] border border-white/10 rounded-lg px-3 py-2"
+                >
+                  <span class="w-1.5 h-1.5 rounded-full bg-blue-400 shrink-0"></span>
+                  <span>Networking Devices &amp; Initial Configuration</span>
+                </li>
               </ul>
             </div>
           </div>
@@ -367,170 +637,90 @@
 
     <section
       id="projects"
-      class="bg-neutral-900 bg-grid flex flex-col items-center"
+      class="bg-[#080e1a] bg-grid py-24 border-t border-white/5"
     >
-      <div class="container mx-auto px-4 py-16 w-full">
-        <h2 class="text-4xl font-bold text-white mb-12 text-center">
-          My Projects
-        </h2>
-
-        <div
-          class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto w-full"
-        >
-          <div
-            class="glass-card rounded-lg shadow-lg overflow-hidden hover:shadow-2xl hover-glow transition duration-300"
-          >
-            <img
-              src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=400&h=250&fit=crop"
-              alt="CLI Calculator"
-              class="w-full h-48 object-cover"
-            />
-            <div class="p-6">
-              <h3 class="text-2xl font-bold text-white mb-2">StudyTracker</h3>
-              <p class="text-gray-300 mb-4">
-                A comprehensive desktop application designed to help students
-                manage their subjects, tasks, and weekly schedules. Built with
-                JavaFX, this application features a sleek, modern user interface
-                and relies on a local SQLite database for fast, offline storage.
-              </p>
-              <div class="flex flex-wrap gap-2 mb-4">
-                <span
-                  class="bg-blue-900/50 text-blue-300 px-3 py-1 rounded-full text-sm border border-blue-700"
-                  >OOP</span
-                >
-                <span
-                  class="bg-neutral-700/50 text-gray-300 px-3 py-1 rounded-full text-sm border border-neutral-600"
-                  >JavaFX</span
-                >
-                <span
-                  class="bg-purple-900/50 text-purple-300 px-3 py-1 rounded-full text-sm border border-purple-700"
-                  >GUI App</span
-                >
-              </div>
-              <div class="flex gap-4">
-                <a
-                  href="https://github.com/ARZ-Aizen/StudyTracker"
-                  target="_blank"
-                  class="text-blue-400 font-semibold hover:text-blue-300 flex items-center gap-1"
-                >
-                  <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                    <path
-                      d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"
-                    />
-                  </svg>
-                  GitHub
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <div
-            class="glass-card rounded-lg shadow-lg overflow-hidden hover:shadow-2xl hover-glow transition duration-300"
-          >
-            <img
-              src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=400&h=250&fit=crop"
-              alt="Jolikod POS System"
-              class="w-full h-48 object-cover"
-            />
-            <div class="p-6">
-              <h3 class="text-2xl font-bold text-white mb-2">Jolikod</h3>
-              <p class="text-gray-300 mb-4">
-                A GUI-based Point-of-Sale (POS) system built from scratch in
-                Java. This application simulates a comprehensive restaurant
-                ordering and payment system with inventory management, order
-                processing, and transaction handling capabilities, demonstrating
-                object-oriented design principles.
-              </p>
-              <div class="flex flex-wrap gap-2 mb-4">
-                <span
-                  class="bg-orange-900/50 text-orange-300 px-3 py-1 rounded-full text-sm border border-orange-700"
-                  >Java Swing</span
-                >
-                <span
-                  class="bg-green-900/50 text-green-300 px-3 py-1 rounded-full text-sm border border-green-700"
-                  >OOP</span
-                >
-                <span
-                  class="bg-blue-900/50 text-blue-300 px-3 py-1 rounded-full text-sm border border-blue-700"
-                  >GUI App</span
-                >
-              </div>
-              <div class="flex gap-4">
-                <a
-                  href="https://github.com/ARZ-Aizen/JolikodRevised"
-                  target="_blank"
-                  class="text-blue-400 font-semibold hover:text-blue-300 flex items-center gap-1"
-                >
-                  <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                    <path
-                      d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"
-                    />
-                  </svg>
-                  GitHub
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <div
-            class="glass-card rounded-lg shadow-lg overflow-hidden hover:shadow-2xl hover-glow transition duration-300"
-          >
-            <img
-              src="https://images.unsplash.com/photo-1587145820266-a5951ee6f620?w=400&h=250&fit=crop"
-              alt="GUI Calculator"
-              class="w-full h-48 object-cover"
-            />
-            <div class="p-6">
-              <h3 class="text-2xl font-bold text-white mb-2">GUI Calculator</h3>
-              <p class="text-gray-300 mb-16">
-                A functional Java GUI Calculator built with the Swing library.
-                It showcases a clean user interface designed for standard
-                mathematical operations and includes essential features like a
-                Clear button for resetting data.
-              </p>
-              <div class="flex flex-wrap gap-2 mb-4">
-                <span
-                  class="bg-orange-900/50 text-orange-300 px-3 py-1 rounded-full text-sm border border-orange-700"
-                  >Java</span
-                >
-                <span
-                  class="bg-rose-900/50 text-rose-300 px-3 py-1 rounded-full text-sm border border-rose-700"
-                  >Swing</span
-                >
-                <span
-                  class="bg-cyan-900/50 text-cyan-300 px-3 py-1 rounded-full text-sm border border-cyan-700"
-                  >GUI</span
-                >
-                <span
-                  class="bg-emerald-900/50 text-emerald-300 px-3 py-1 rounded-full text-sm border border-emerald-700"
-                  >Calculator</span
-                >
-              </div>
-              <div class="flex gap-4">
-                <a
-                  href="https://github.com/ARZ-Aizen/GUI-Calculator"
-                  target="_blank"
-                  class="text-blue-400 font-semibold hover:text-blue-300 flex items-center gap-1"
-                >
-                  <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                    <path
-                      d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"
-                    />
-                  </svg>
-                  GitHub
-                </a>
-              </div>
-            </div>
-          </div>
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 w-full">
+        <div class="text-center mb-14">
+          <span class="eyebrow justify-center">02 / Work</span>
+          <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2">
+            My Projects
+          </h2>
+          <p class="text-gray-400 mt-3 max-w-xl mx-auto">
+            Selected desktop and software engineering projects built to practice
+            object-oriented design and practical problem-solving.
+          </p>
         </div>
 
+        <div class="project-carousel" aria-label="Project carousel">
+          <button class="project-arrow" id="projectPrev" type="button" aria-label="Previous project">&#8592;</button>
+          <div class="project-stage" id="projectStage" tabindex="0" aria-roledescription="carousel">
+            <article class="project-slide" data-slide="0" aria-label="StudyTracker">
+              <div class="project-art">
+                <span class="project-type">Desktop App</span>
+                <div class="project-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v14m0-14C10.5 5.7 8.5 5 6 5S1.5 5.7 0 7v13c1.5-1.3 3.5-2 6-2s4.5.7 6 2m0-13c1.5-1.3 3.5-2 6-2s4.5.7 6 2v13c-1.5-1.3-3.5-2-6-2s-4.5.7-6 2"/></svg></div>
+                <div><p class="project-stack">JavaFX + SQLite</p><h3>StudyTracker</h3></div>
+              </div>
+              <div class="project-content"><p>A comprehensive desktop application designed to help students manage their subjects, tasks, and weekly schedules. Built with JavaFX, this application features a modern user interface and local SQLite storage.</p><div class="project-tags"><span class="project-tag">JavaFX</span><span class="project-tag">SQLite</span><span class="project-tag">OOP</span></div><a href="https://github.com/ARZ-Aizen/StudyTracker" target="_blank" rel="noopener noreferrer" class="project-link">View on GitHub <span aria-hidden="true">↗</span></a></div>
+            </article>
+            <article class="project-slide" data-slide="1" aria-label="Jolikod">
+              <div class="project-art">
+                <span class="project-type">POS System</span>
+                <div class="project-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 19h8"/></svg></div>
+                <div><p class="project-stack">Java Swing</p><h3>Jolikod</h3></div>
+              </div>
+              <div class="project-content"><p>A GUI-based Point-of-Sale system built in Java. It simulates restaurant ordering and payment workflows with inventory management, order processing, and transaction handling.</p><div class="project-tags"><span class="project-tag">Java Swing</span><span class="project-tag">OOP</span><span class="project-tag">POS</span></div><a href="https://github.com/ARZ-Aizen/JolikodRevised" target="_blank" rel="noopener noreferrer" class="project-link">View on GitHub <span aria-hidden="true">↗</span></a></div>
+            </article>
+            <article class="project-slide" data-slide="2" aria-label="GUI Calculator">
+              <div class="project-art">
+                <span class="project-type">Utility App</span>
+                <div class="project-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 8h2v4H7zm8 0h2v4h-2zM7 16h10"/></svg></div>
+                <div><p class="project-stack">Java + Swing</p><h3>GUI Calculator</h3></div>
+              </div>
+              <div class="project-content"><p>A functional Java GUI calculator built with Swing, featuring a clean interface for standard mathematical operations and a clear function to reset calculations.</p><div class="project-tags"><span class="project-tag">Java</span><span class="project-tag">Swing</span><span class="project-tag">GUI</span></div><a href="https://github.com/ARZ-Aizen/GUI-Calculator" target="_blank" rel="noopener noreferrer" class="project-link">View on GitHub <span aria-hidden="true">↗</span></a></div>
+            </article>
+            <article class="project-slide" data-slide="3" aria-label="Kainan ni Juan">
+              <div class="project-art">
+                <span class="project-type">Restaurant Management</span>
+                <div class="project-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7a3 3 0 0 0 6 0V2M6 2v20M18 2v20m0-20c-2 2-3 5-3 8h3"/></svg></div>
+                <div><p class="project-stack">Desktop Application</p><h3>Kainan ni Juan</h3></div>
+              </div>
+              <div class="project-content"><p>Kainan ni Juan is a desktop-based application designed to streamline and automate core restaurant management processes, including employee data handling and transaction processing. Its clean user interface and reliable backend logic replace manual record-keeping with an efficient digital solution.</p><div class="project-tags"><span class="project-tag">Desktop App</span><span class="project-tag">Employee Records</span><span class="project-tag">Transactions</span></div><span class="project-link project-link-muted">Project overview</span></div>
+            </article>
+            <article class="project-slide" data-slide="4" aria-label="AutoRent">
+              <div class="project-art">
+                <span class="project-type">Car Rental Management</span>
+                <div class="project-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 17-1 4m15-4 1 4M5 17h14l2-7H3l2 7Zm1-7 2-6h8l2 6M7 14h.01M17 14h.01"/></svg></div>
+                <div><p class="project-stack">C# + Windows Forms</p><h3>AutoRent</h3></div>
+              </div>
+              <div class="project-content"><p>AutoRent is a desktop-based car rental management application built with C# and Windows Forms. It uses a local Microsoft Access database (AutoRent.accdb) to manage vehicle inventory, track rental transactions, and store customer records.</p><div class="project-tags"><span class="project-tag">C#</span><span class="project-tag">Windows Forms</span><span class="project-tag">MS Access</span></div><span class="project-link project-link-muted">Project overview</span></div>
+            </article>
+          </div>
+          <button class="project-arrow" id="projectNext" type="button" aria-label="Next project">&#8594;</button>
+          <div class="project-controls">
+            <div class="project-dots" id="projectDots" aria-label="Choose a project"></div>
+          </div>
+        </div>
         <div class="mt-12 text-center">
           <a
             href="https://github.com/ARZ-Aizen"
             target="_blank"
-            class="bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-500 transition duration-300 glow"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-500 transition transform hover:-translate-y-0.5 glow"
           >
             More Projects
+            <svg
+              class="w-4 h-4"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M14 5l7 7m0 0l-7 7m7-7H3"
+              />
+            </svg>
           </a>
         </div>
       </div>
@@ -808,6 +998,94 @@
               Server-side web scripting and building dynamic HTML content.
             </p>
           </div>
+
+          <div
+            class="glass-card p-6 rounded-xl shadow-md transform transition duration-500 hover:shadow-2xl hover:scale-105 flex flex-col items-center hover-glow"
+          >
+            <div
+              class="bg-neutral-700 w-16 h-16 flex items-center justify-center rounded-full transition duration-500 hover:shadow-lg"
+            >
+              <img
+                src="https://upload.wikimedia.org/wikipedia/commons/4/4c/Typescript_logo_2020.svg"
+                alt="TypeScript Logo"
+                class="w-10 h-10"
+              />
+            </div>
+            <h3
+              class="text-xl font-semibold text-white mt-4 transition duration-500 hover:text-blue-400"
+            >
+              TypeScript
+            </h3>
+            <p class="text-gray-300 text-center mt-2">
+              Strong typing, scalable architectures, modern tooling.
+            </p>
+          </div>
+
+          <div
+            class="glass-card p-6 rounded-xl shadow-md transform transition duration-500 hover:shadow-2xl hover:scale-105 flex flex-col items-center hover-glow"
+          >
+            <div
+              class="bg-neutral-700 w-16 h-16 flex items-center justify-center rounded-full transition duration-500 hover:shadow-lg"
+            >
+              <img
+                src="https://upload.wikimedia.org/wikipedia/commons/a/a7/React-icon.svg"
+                alt="React Logo"
+                class="w-10 h-10"
+              />
+            </div>
+            <h3
+              class="text-xl font-semibold text-white mt-4 transition duration-500 hover:text-cyan-400"
+            >
+              React
+            </h3>
+            <p class="text-gray-300 text-center mt-2">
+              Component-based frontend UIs and interactive web apps.
+            </p>
+          </div>
+
+          <div
+            class="glass-card p-6 rounded-xl shadow-md transform transition duration-500 hover:shadow-2xl hover:scale-105 flex flex-col items-center hover-glow"
+          >
+            <div
+              class="bg-neutral-700 w-16 h-16 flex items-center justify-center rounded-full transition duration-500 hover:shadow-lg"
+            >
+              <img
+                src="https://upload.wikimedia.org/wikipedia/commons/a/a7/React-icon.svg"
+                alt="React Native Logo"
+                class="w-10 h-10"
+              />
+            </div>
+            <h3
+              class="text-xl font-semibold text-white mt-4 transition duration-500 hover:text-cyan-400"
+            >
+              React Native
+            </h3>
+            <p class="text-gray-300 text-center mt-2">
+              Cross-platform mobile applications for iOS and Android.
+            </p>
+          </div>
+
+          <div
+            class="glass-card p-6 rounded-xl shadow-md transform transition duration-500 hover:shadow-2xl hover:scale-105 flex flex-col items-center hover-glow"
+          >
+            <div
+              class="bg-neutral-700 w-16 h-16 flex items-center justify-center rounded-full transition duration-500 hover:shadow-lg"
+            >
+              <img
+                src="https://upload.wikimedia.org/wikipedia/commons/8/87/Sql_data_base_with_logo.png"
+                alt="SQL Logo"
+                class="w-10 h-10"
+              />
+            </div>
+            <h3
+              class="text-xl font-semibold text-white mt-4 transition duration-500 hover:text-blue-400"
+            >
+              SQL
+            </h3>
+            <p class="text-gray-300 text-center mt-2">
+              Relational database design, queries, and data manipulation.
+            </p>
+          </div>
         </div>
 
         <div class="mt-12 max-w-4xl mx-auto">
@@ -841,19 +1119,15 @@
             >
             <span
               class="bg-neutral-700/50 text-gray-200 px-6 py-3 rounded-full font-semibold border border-neutral-600 hover-glow"
-              >Kali Linux</span
+              >Docker</span
             >
             <span
               class="bg-neutral-700/50 text-gray-200 px-6 py-3 rounded-full font-semibold border border-neutral-600 hover-glow"
-              >Wireshark</span
+              >Kali Linux</span
             >
              <span
               class="bg-neutral-700/50 text-gray-200 px-6 py-3 rounded-full font-semibold border border-neutral-600 hover-glow"
               >Cisco Packet Tracer</span
-            >
-            <span
-              class="bg-neutral-700/50 text-gray-200 px-6 py-3 rounded-full font-semibold border border-neutral-600 hover-glow"
-              >Claude Code</span
             >
             <span
               class="bg-neutral-700/50 text-gray-200 px-6 py-3 rounded-full font-semibold border border-neutral-600 hover-glow"
@@ -866,7 +1140,7 @@
 
     <section
       id="contact"
-      class="bg-neutral-800 bg-dots flex items-center spotlight"
+      class="bg-[#0d1728] bg-dots flex items-center spotlight"
     >
       <div class="container mx-auto px-4 py-16">
         <h2 class="text-4xl font-bold text-white mb-12 text-center">
@@ -1061,14 +1335,58 @@
       </div>
     </section>
 
-    <footer class="bg-black text-white py-8 border-t border-neutral-800">
-      <div class="container mx-auto px-4 text-center">
-        <p class="text-gray-400">
+    <footer class="relative overflow-hidden bg-[#080e1a] text-white py-10 border-t border-blue-500/20">
+      <div class="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_at_top,rgba(37,99,235,0.13),transparent_65%)]"></div>
+      <div class="container mx-auto px-4 text-center relative z-10">
+        <div class="w-12 h-1 rounded-full bg-blue-500/80 mx-auto mb-5"></div>
+        <p class="text-slate-400 text-sm">
           &copy; 2025 Allan Oiga. All rights reserved.
         </p>
       </div>
     </footer>
 
     <script src="./src/function.js "></script>
+    <script>
+      (() => {
+        const stage = document.getElementById('projectStage');
+        if (!stage) return;
+        const slides = Array.from(stage.querySelectorAll('.project-slide'));
+        const dotsWrap = document.getElementById('projectDots');
+        const prev = document.getElementById('projectPrev');
+        const next = document.getElementById('projectNext');
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        let current = 0, timer, startX = 0;
+        slides.forEach((_, i) => {
+          const dot = document.createElement('button');
+          dot.type = 'button'; dot.className = 'project-dot';
+          dot.setAttribute('aria-label', 'Show project ' + (i + 1));
+          dot.addEventListener('click', () => { show(i); restart(); });
+          dotsWrap.appendChild(dot);
+        });
+        const dots = Array.from(dotsWrap.children);
+        function show(index) {
+          current = (index + slides.length) % slides.length;
+          slides.forEach((slide, i) => {
+            slide.classList.remove('is-active','is-prev','is-next');
+            if (i === current) slide.classList.add('is-active');
+            else if (i === (current - 1 + slides.length) % slides.length) slide.classList.add('is-prev');
+            else if (i === (current + 1) % slides.length) slide.classList.add('is-next');
+            slide.setAttribute('aria-hidden', i === current ? 'false' : 'true');
+          });
+          dots.forEach((dot, i) => dot.setAttribute('aria-current', i === current ? 'true' : 'false'));
+        }
+        function stop(){ if(timer) clearInterval(timer); }
+        function restart(){ stop(); if(!reducedMotion) timer=setInterval(()=>show(current+1),5000); }
+        prev.addEventListener('click',()=>{show(current-1);restart();});
+        next.addEventListener('click',()=>{show(current+1);restart();});
+        stage.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){show(current-1);restart();}if(e.key==='ArrowRight'){show(current+1);restart();}});
+        stage.addEventListener('touchstart',e=>{startX=e.changedTouches[0].screenX;},{passive:true});
+        stage.addEventListener('touchend',e=>{const dx=e.changedTouches[0].screenX-startX;if(Math.abs(dx)>45){show(current+(dx<0?1:-1));restart();}},{passive:true});
+        stage.addEventListener('mouseenter',stop); stage.addEventListener('mouseleave',restart);
+        stage.addEventListener('focusin',stop); stage.addEventListener('focusout',restart);
+        show(0); restart();
+      })();
+    </script>
+
   </body>
 </html>
